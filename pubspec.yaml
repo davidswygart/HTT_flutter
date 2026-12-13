@@ -18,18 +18,19 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: '>=2.18.0 <3.0.0'
+  sdk: ^3.14.3
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.1.0
 
 
   #flutter_blue: ^0.8.0
   flutter_reactive_ble: ^5.0.3
-  just_audio: ^0.9.30
-  carousel_slider: ^4.2.1
-  permission_handler: ^10.2.0
+  just_audio: ^0.10.6
+  carousel_slider: ^5.1.2
+  permission_handler: ^13.1.1
   bluetooth_enable_fork: ^0.1.6
   #cupertino_icons: ^1.0.2 ## Use with the CupertinoIcons class for iOS style icons.
   #hive: ^2.2.3
@@ -44,7 +45,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  flutter_lints: ^2.0.0
+  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true

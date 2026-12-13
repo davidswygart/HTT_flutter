@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_app/pages/scaffold_wrapper.dart';
 import 'devices.dart';
 import 'game/choose_game.dart';
@@ -24,8 +24,8 @@ class HomePage extends StatelessWidget {
   Widget navigationButton({required BuildContext context, required Widget page, required String label}){
     return ElevatedButton(
       style: ButtonStyle(
-        padding: MaterialStateProperty.all(const EdgeInsets.all(20),),
-        backgroundColor: MaterialStateProperty.all(Colors.green.shade600),
+        padding: WidgetStateProperty.all(const EdgeInsets.all(20),),
+        backgroundColor: WidgetStateProperty.all(Colors.green.shade600),
       ),
       onPressed: () {
         Navigator.push(
@@ -33,7 +33,7 @@ class HomePage extends StatelessWidget {
           MaterialPageRoute(builder: (context) => ScaffoldWrapper(bodyPage: page)),
         );
       },
-      child: Text(label, textScaleFactor: 2,));
+      child: Text(label, textScaler: TextScaler.linear(2),));
   }
 }
 

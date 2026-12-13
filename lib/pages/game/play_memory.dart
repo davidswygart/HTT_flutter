@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_app/pages/game/scoreboard.dart';
 import 'package:just_audio/just_audio.dart';
 import '../../bluetooth/bluetooth_handler.dart';
@@ -119,7 +119,7 @@ class _PlayMemory extends State<PlayMemory> {
     for (int i = startVal; i > 0; i--) {
       currentView = Text(
         i.toString(),
-        textScaleFactor: 5,
+        textScaler: TextScaler.linear(5),
       );
       setState(() {
         currentView;
@@ -166,7 +166,7 @@ class _PlayMemory extends State<PlayMemory> {
       },
       child: const Text(
         'Play again',
-        textScaleFactor: 1.5,
+        textScaler: TextScaler.linear(1.5),
       ),
     );
   }

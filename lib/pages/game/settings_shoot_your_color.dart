@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_app/pages/game/play_shoot_your_color.dart';
 import '../scaffold_wrapper.dart';
 import 'choose_game.dart';
@@ -21,10 +21,10 @@ class _SettingsShootYourColor extends State<SettingsShootYourColor> {
         Image.asset("assets/images/Smosh.gif"),
         const IntroFormat(gameName: 'Shoot your color', numPlayers: '1-3', numPaddles: '2+', description: "Pick a color and shoot it."),
         const Divider(),
-        Text("rounds: ${numberOfRounds.toStringAsFixed(0)}", textScaleFactor: 1.2,),
+        Text("rounds: ${numberOfRounds.toStringAsFixed(0)}", textScaler: TextScaler.linear(1.2),),
         getRoundSlider(),
         const Divider(),
-        Text("Pre-round delay: ${maxDelaySeconds.toStringAsFixed(1)} s", textScaleFactor: 1.2,),
+        Text("Pre-round delay: ${maxDelaySeconds.toStringAsFixed(1)} s", textScaler: TextScaler.linear(1.2),),
         getDelaySlider(),
         const Divider(),
         makePlayButton(),
@@ -35,7 +35,7 @@ class _SettingsShootYourColor extends State<SettingsShootYourColor> {
   Widget makePlayButton() {
     return ElevatedButton(
       onPressed: () {startGame();},
-      child: const Text('Play', textScaleFactor: 1.5,),
+      child: const Text('Play', textScaler: TextScaler.linear(1.5),),
     );
   }
 

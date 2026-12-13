@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:io';
 import 'package:bluetooth_enable_fork/bluetooth_enable_fork.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show debugPrint;
+import 'package:flutter/services.dart';
 import 'package:flutter_app/bluetooth/single_target.dart';
 import 'package:flutter_reactive_ble/flutter_reactive_ble.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -13,15 +15,24 @@ class BlueToothHandler {
   factory BlueToothHandler() => _instance;
 
   final bleLibrary = FlutterReactiveBle();
+  static const _androidChannel = MethodChannel('com.HTT.flutter_app/android');
 
   List<SingleTarget> targetList = [];
 
   Future<List<SingleTarget>> connectToTargets() async {
-    if (await BluetoothEnable.enableBluetooth == "false"){return [];}
+    if (Platform.isAndroid) {
+      final sdkVersion = await _androidChannel.invokeMethod<int>('sdkVersion');
+      final permissions = sdkVersion! >= 31
+          ? [Permission.bluetoothScan, Permission.bluetoothConnect]
+          : [Permission.locationWhenInUse];
+      final statuses = await permissions.request();
+      if (!statuses.values.every((status) => status.isGranted)) {
+        return [];
+      }
+    }
 
-    if (await Permission.location.isDenied) {
-      PermissionStatus result = await Permission.location.request();
-      if(!result.isGranted){return [];}
+    if (await BluetoothEnable.enableBluetooth == 'false') {
+      return [];
     }
 
     List<Uuid> id = [ID().advertising];

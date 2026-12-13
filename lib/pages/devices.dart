@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_app/pages/scaffold_wrapper.dart';
 import '../bluetooth/bluetooth_handler.dart';
 import '../bluetooth/single_target.dart';
@@ -60,7 +60,7 @@ class _DevicesPage extends State<DevicesPage> {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text("Targets", textAlign: TextAlign.center,textScaleFactor: 2,style: TextStyle(fontWeight:FontWeight.bold),),
+          const Text("Targets", textAlign: TextAlign.center,textScaler: TextScaler.linear(2),style: TextStyle(fontWeight:FontWeight.bold),),
           getDeviceTable(),
           connectButton,
           disconnectButton,
@@ -72,8 +72,8 @@ class _DevicesPage extends State<DevicesPage> {
 
   Container getDeviceTable() {
     List<DataColumn> columns = [
-    const DataColumn(label: Text("Name",textScaleFactor: 1.1,)),
-    const DataColumn(label: Text("Decibels",textScaleFactor: 1.1,)),
+    const DataColumn(label: Text("Name",textScaler: TextScaler.linear(1.1),)),
+    const DataColumn(label: Text("Decibels",textScaler: TextScaler.linear(1.1),)),
     ];
     List<DataRow> rows = [];
     for (SingleTarget target in BlueToothHandler().targetList) {
@@ -93,7 +93,7 @@ class _DevicesPage extends State<DevicesPage> {
   ElevatedButton functionButton({required void Function()? func, required String label}){
     return ElevatedButton(
       onPressed: func,
-      child: Text(label,textScaleFactor: 1.5,),
+      child: Text(label,textScaler: TextScaler.linear(1.5),),
     );
   }
 

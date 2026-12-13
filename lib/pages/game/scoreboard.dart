@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ScoreBoard extends StatelessWidget {
   final int totalRounds;
@@ -40,7 +40,7 @@ class ScoreBoard extends StatelessWidget {
   formatTitles(String str) {
     return Center(
         child: Text(str,
-            textScaleFactor: 1.5,
+            textScaler: TextScaler.linear(1.5),
             style: const TextStyle(
               fontWeight: FontWeight.bold,
             )));
@@ -57,7 +57,7 @@ class ScoreBoard extends StatelessWidget {
     for (int i = 0; i < scoreList.length; i++) {
       textList.add(Text(
         scoreList[i].toString(),
-        textScaleFactor: 1.5,
+        textScaler: TextScaler.linear(1.5),
         style: TextStyle(
           color: colorOrder[i],
           fontWeight: FontWeight.bold,

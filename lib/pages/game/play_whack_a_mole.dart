@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_app/pages/game/scoreboard.dart';
 import 'package:just_audio/just_audio.dart';
 import '../../bluetooth/bluetooth_handler.dart';
@@ -127,7 +127,7 @@ class _PlayWhackAMole extends State<PlayWhackAMole>{
     int startVal = 5;
     int delaySeconds = 1;
     for (int i=startVal; i>0; i--){
-      currentView = Text(i.toString(), textScaleFactor: 5,);
+      currentView = Text(i.toString(), textScaler: TextScaler.linear(5),);
       setState(() {currentView;});
       await Future.delayed(Duration(seconds: delaySeconds));
     }
@@ -169,7 +169,7 @@ class _PlayWhackAMole extends State<PlayWhackAMole>{
       onPressed: () {
         startGameLogic();
       },
-      child: const Text('Play again', textScaleFactor: 1.5,),
+      child: const Text('Play again', textScaler: TextScaler.linear(1.5),),
     );
   }
 }

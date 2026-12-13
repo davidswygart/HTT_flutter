@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter_app/pages/game/settings_color_discrimination.dart';
 import 'package:flutter_app/pages/game/settings_memory.dart';
@@ -77,7 +77,7 @@ class IntroFormat extends StatelessWidget {
       child: Text(
         gameName,
         textAlign: TextAlign.center,
-        textScaleFactor: 2,
+        textScaler: TextScaler.linear(2),
         style: const TextStyle(fontWeight: FontWeight.bold),
       ),
     );
@@ -89,12 +89,12 @@ class IntroFormat extends StatelessWidget {
       children: [
         Text(
           "players: $numPlayers",
-          textScaleFactor: 1.5,
+          textScaler: TextScaler.linear(1.5),
           style: const TextStyle(fontStyle: FontStyle.italic),
         ),
         Text(
           "targets: $numPaddles",
-          textScaleFactor: 1.5,
+          textScaler: TextScaler.linear(1.5),
           style: const TextStyle(fontStyle: FontStyle.italic),
         )
       ],
@@ -107,7 +107,7 @@ class IntroFormat extends StatelessWidget {
       child: Text(
         textAlign: TextAlign.center,
         description,
-        textScaleFactor: 1.2,
+        textScaler: TextScaler.linear(1.2),
       ),
     );
   }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_app/pages/game/play_memory.dart';
 import '../scaffold_wrapper.dart';
 import 'choose_game.dart';
@@ -21,10 +21,10 @@ class _SettingsMemory extends State<SettingsMemory> {
         Image.asset("assets/images/Office.gif"),
         const IntroFormat(gameName: 'Sequential Memory', numPlayers: '1', numPaddles: '2+', description: "Shoot the target in the same order as the prompt."),
         const Divider(),
-        Text("Pre-round delay: ${maxDelaySeconds.toStringAsFixed(1)} s", textScaleFactor: 1.2,),
+        Text("Pre-round delay: ${maxDelaySeconds.toStringAsFixed(1)} s", textScaler: TextScaler.linear(1.2),),
         getDelaySlider(),
         const Divider(),
-        Text("Switching speed: ${moveSpeedHz.toStringAsFixed(1)} Hz", textScaleFactor: 1.2,),
+        Text("Switching speed: ${moveSpeedHz.toStringAsFixed(1)} Hz", textScaler: TextScaler.linear(1.2),),
         getSpeedSlider(),
         const Divider(),
         makePlayButton(),
@@ -35,7 +35,7 @@ class _SettingsMemory extends State<SettingsMemory> {
   Widget makePlayButton() {
     return ElevatedButton(
       onPressed: () {startGame();},
-      child: const Text('Play', textScaleFactor: 1.5,),
+      child: const Text('Play', textScaler: TextScaler.linear(1.5),),
     );
   }
 

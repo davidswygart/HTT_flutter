@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_app/pages/game/play_simone_says.dart';
 import '../scaffold_wrapper.dart';
 import 'choose_game.dart';
@@ -21,10 +21,10 @@ class _SettingsSimoneSays extends State<SettingsSimoneSays> {
         Image.asset("assets/images/Smosh.gif"),
         const IntroFormat(gameName: 'Simone Says', numPlayers: '1', numPaddles: '2+', description: "Listen to phone audio and shoot instructed color"),
         const Divider(),
-        Text("rounds: ${numberOfRounds.toStringAsFixed(0)}", textScaleFactor: 1.2,),
+        Text("rounds: ${numberOfRounds.toStringAsFixed(0)}", textScaler: TextScaler.linear(1.2),),
         getRoundSlider(),
         const Divider(),
-        Text("Pre-round delay: ${maxDelaySeconds.toStringAsFixed(1)} s", textScaleFactor: 1.2,),
+        Text("Pre-round delay: ${maxDelaySeconds.toStringAsFixed(1)} s", textScaler: TextScaler.linear(1.2),),
         getDelaySlider(),
         const Divider(),
         makePlayButton(),
@@ -35,7 +35,7 @@ class _SettingsSimoneSays extends State<SettingsSimoneSays> {
   Widget makePlayButton() {
     return ElevatedButton(
       onPressed: () {startGame();},
-      child: const Text('Play', textScaleFactor: 1.5,),
+      child: const Text('Play', textScaler: TextScaler.linear(1.5),),
     );
   }
 

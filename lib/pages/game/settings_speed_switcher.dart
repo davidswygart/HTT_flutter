@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_app/pages/game/play_speed_switcher.dart';
 import '../scaffold_wrapper.dart';
 import 'choose_game.dart';
@@ -22,13 +22,13 @@ class _SettingsSpeedSwitcher extends State<SettingsSpeedSwitcher> {
         Image.asset("assets/images/bender.gif"),
         const IntroFormat(gameName: 'Speed Switcher', numPlayers: '1-3', numPaddles: '1', description: "Target switches between red, green, and blue. Shoot your color as fast as possible."),
         const Divider(),
-        Text("rounds: ${numberOfRounds.toStringAsFixed(0)}", textScaleFactor: 1.2,),
+        Text("rounds: ${numberOfRounds.toStringAsFixed(0)}", textScaler: TextScaler.linear(1.2),),
         getRoundSlider(),
         const Divider(),
-        Text("Pre-round delay: ${maxDelaySeconds.toStringAsFixed(1)} s", textScaleFactor: 1.2,),
+        Text("Pre-round delay: ${maxDelaySeconds.toStringAsFixed(1)} s", textScaler: TextScaler.linear(1.2),),
         getDelaySlider(),
         const Divider(),
-        Text("Speed Decrease: ${speedDecreasePercent.toStringAsFixed(0)}%", textScaleFactor: 1.2,),
+        Text("Speed Decrease: ${speedDecreasePercent.toStringAsFixed(0)}%", textScaler: TextScaler.linear(1.2),),
         getSpeedSlider(),
         const Divider(),
         makePlayButton(),
@@ -39,7 +39,7 @@ class _SettingsSpeedSwitcher extends State<SettingsSpeedSwitcher> {
   Widget makePlayButton() {
     return ElevatedButton(
       onPressed: () {startGame();},
-      child: const Text('Play', textScaleFactor: 1.5,),
+      child: const Text('Play', textScaler: TextScaler.linear(1.5),),
     );
   }
 

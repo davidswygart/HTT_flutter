@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_app/bluetooth/led_display.dart';
 import 'package:flutter_app/bluetooth/single_target.dart';
 import 'package:just_audio/just_audio.dart';
@@ -26,18 +26,18 @@ class _DevicesPageAdvanced extends State<DevicesPageAdvanced> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Column(children: [
-            Text("Hits:   $numHits",textScaleFactor: 1.5,textAlign: TextAlign.center,),
-            Text("Acceleration:   ${lastAcceleration.toStringAsFixed(1)} gs", textScaleFactor: 1.5, textAlign: TextAlign.center,),
+            Text("Hits:   $numHits",textScaler: TextScaler.linear(1.5),textAlign: TextAlign.center,),
+            Text("Acceleration:   ${lastAcceleration.toStringAsFixed(1)} gs", textScaler: TextScaler.linear(1.5), textAlign: TextAlign.center,),
             functionButton(func: clearHits, label: "clear hits"),
           ],),
 
           Column(children:[
-            Text("Threshold: ${threshold.toStringAsFixed(1)} gs", textScaleFactor: 1.5,textAlign: TextAlign.center,),
+            Text("Threshold: ${threshold.toStringAsFixed(1)} gs", textScaler: TextScaler.linear(1.5),textAlign: TextAlign.center,),
             getThresholdSlider(),
           ]),
 
           Column(children:[
-            Text("Refractory period: ${refractoryPeriod.toStringAsFixed(0)} ms", textScaleFactor: 1.5,textAlign: TextAlign.center,),
+            Text("Refractory period: ${refractoryPeriod.toStringAsFixed(0)} ms", textScaler: TextScaler.linear(1.5),textAlign: TextAlign.center,),
             getRefractorySlider(),
           ]),
 
@@ -93,7 +93,7 @@ class _DevicesPageAdvanced extends State<DevicesPageAdvanced> {
   ElevatedButton functionButton({required Function func,required String label}){
     return ElevatedButton(
       onPressed: () {func();},
-      child: Text(label, textScaleFactor: 1.5,),
+      child: Text(label, textScaler: TextScaler.linear(1.5),),
     );
   }
 

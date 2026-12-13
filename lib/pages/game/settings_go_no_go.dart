@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_app/pages/game/play_go_no_go.dart';
 import '../scaffold_wrapper.dart';
 import 'choose_game.dart';
@@ -23,16 +23,16 @@ class _SettingsGoNoGo extends State<SettingsGoNoGo> {
         Image.asset("assets/images/FamilyGuy.gif"),
         const IntroFormat(gameName: 'Go / No Go', numPlayers: '1', numPaddles: '1', description: "Shoot on green, don't shoot on red."),
         const Divider(),
-        Text("rounds: ${numberOfRounds.toStringAsFixed(0)}", textScaleFactor: 1.2,),
+        Text("rounds: ${numberOfRounds.toStringAsFixed(0)}", textScaler: TextScaler.linear(1.2),),
         getRoundSlider(),
         const Divider(),
-        Text("Pre-round delay: ${maxDelaySeconds.toStringAsFixed(1)} s", textScaleFactor: 1.2,),
+        Text("Pre-round delay: ${maxDelaySeconds.toStringAsFixed(1)} s", textScaler: TextScaler.linear(1.2),),
         getDelaySlider(),
         const Divider(),
-        Text("Timeout: ${timeoutSeconds.toStringAsFixed(1)} s", textScaleFactor: 1.2,),
+        Text("Timeout: ${timeoutSeconds.toStringAsFixed(1)} s", textScaler: TextScaler.linear(1.2),),
         getTimeoutSlider(),
         const Divider(),
-        Text("Go percentage: ${percentGo.toStringAsFixed(0)}%", textScaleFactor: 1.2,),
+        Text("Go percentage: ${percentGo.toStringAsFixed(0)}%", textScaler: TextScaler.linear(1.2),),
         getGoPercentSlider(),
         const Divider(),
         makePlayButton(),
@@ -43,7 +43,7 @@ class _SettingsGoNoGo extends State<SettingsGoNoGo> {
   Widget makePlayButton() {
     return ElevatedButton(
       onPressed: () {startGame();},
-      child: const Text('Play', textScaleFactor: 1.5,),
+      child: const Text('Play', textScaler: TextScaler.linear(1.5),),
     );
   }
 
