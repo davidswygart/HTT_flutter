@@ -10,9 +10,9 @@ class LedDisplay {
     targetList = bth.targetList;
   }
 
-  writeLEDs(List<List<int>> ledColors) {
+  Future<void> writeLEDs(List<List<int>> ledColors) async {
     for (int i=0; i<targetList.length; i++){
-      targetList[i].writeLED(ledColors[i]);
+      await targetList[i].writeLED(ledColors[i]);
     }
   }
 
